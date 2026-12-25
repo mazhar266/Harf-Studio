@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "sourceId": "digitalkhatt-madina",
+  "title": "DigitalKhatt Madina font, feature sources and parameters",
+  "repository": "https://github.com/DigitalKhatt/madinafont",
+  "commit": "c1ce73d2df3ec39cf377c31c9562beecbf062a76",
+  "license": {
+    "expression": "OFL-1.1",
+    "file": "LICENSE",
+    "rightsReview": "docs/legal/digitalkhatt-madina.md"
+  },
+  "files": [
+    {
+      "name": "LICENSE",
+      "upstreamPath": "LICENSE",
+      "sha256": "2d88134a6bd74c95be5e0c12aeabda7f28983349193de01eb6ebda45b689e22a",
+      "size": 4356,
+      "role": "license"
+    },
+    {
+      "name": "basmala.fea",
+      "upstreamPath": "basmala.fea",
+      "sha256": "44e9931b7f927ddbe4156e025ab96aa51a1cbd204b65b74844cba92578a772db",
+      "size": 2979,
+      "role": "feature-source"
+    },
+    {
+      "name": "contextual-forms.fea",
+      "upstreamPath": "contextual-forms.fea",
+      "sha256": "123329e038efbfb5079f4333ed5f5f8e7b45363cc87037629dff6b4bface8927",
+      "size": 6901,
+      "role": "feature-source"
+    },
+    {
+      "name": "cursive.fea",
+      "upstreamPath": "cursive.fea",
+      "sha256": "5d679420cbc1e471c69ca1ab42579aeb91c74716997708968710970b871fec08",
+      "size": 9289,
+      "role": "feature-source"
+    },
+    {
+      "name": "features.fea",
+      "upstreamPath": "features.fea",
+      "sha256": "23de2d2d6bb4653a421a5cb1647f3151013e6d5f205c2ccacbbcf8fde7f8c902",
+      "size": 4918,
+      "role": "feature-source"
+    },
+    {
+      "name": "font-project.json",
+      "upstreamPath": "font-project.json",
+      "sha256": "5d7bead6161c7462f7c4ec41931293db0558cd897a919d25349b6d2bcc099900",
+      "size": 17622,
+      "role": "build-config"
+    },
+    {
+      "name": "generated-shrink.fea",
+      "upstreamPath": "generated-shrink.fea",
+      "sha256": "78ca95cb105b526318801de7e090b18df454bc345e9ca8b0c98d5825215c615e",
+      "size": 43013,
+      "role": "feature-source"
+    },
+    {
+      "name": "joining.fea",
+      "upstreamPath": "joining.fea",
+      "sha256": "578c6af1dd76eaeec4cbb352db3de07f2a67b660f59c3394d224aabb202c4581",
+      "size": 5899,
+      "role": "feature-source"
+    },
+    {
+      "name": "justification-policy.fea",
+      "upstreamPath": "justification-policy.fea",
+      "sha256": "d1152170b27348fae2fe958e4db5ddccfdd1d0f2d1d8444fb4092c3867d00914",
+      "size": 13743,
+      "role": "feature-source"
+    },
+    {
+      "name": "justification.fea",
+      "upstreamPath": "justification.fea",
+      "sha256": "2df1186c7a2b0be21f52e0e3845d6700f64a317cd8c6e31b55eedfa75002b219",
+      "size": 19656,
+      "role": "feature-source"
+    },
+    {
+      "name": "kashida.fea",
+      "upstreamPath": "kashida.fea",
+      "sha256": "856781d19f16b798f70d093da7bc052f1697a4a1d19587a5ffd3ba978b47aab7",
+      "size": 6249,
+      "role": "feature-source"
+    },
+    {
+      "name": "kerning.fea",
+      "upstreamPath": "kerning.fea",
+      "sha256": "67ea985d33c853beeb70898f796dc256a1bc85480faff6e49ffaad9fa44ef4b3",
+      "size": 20170,
+      "role": "feature-source"
+    },
+    {
+      "name": "ligatures.fea",
+      "upstreamPath": "ligatures.fea",
+      "sha256": "c8218bd7727c7bcc422a64da4b7760393caf5007a35bd11da300a117d8da25da",
+      "size": 6804,
+      "role": "feature-source"
+    },
+    {
+      "name": "madina.otf",
+      "upstreamPath": "madina.otf",
+      "sha256": "93821debb4e8074bc8479dd59d1117b26f538e6e1f49e6168f0b982900a7a8bf",
+      "size": 13488604,
+      "role": "font"
+    },
+    {
+      "name": "mark-stacking.fea",
+      "upstreamPath": "mark-stacking.fea",
+      "sha256": "8dd53584964e064f9908109b6848d34da3742a479ddfde641d45031baef927f7",
+      "size": 17967,
+      "role": "feature-source"
+    },
+    {
+      "name": "marks.fea",
+      "upstreamPath": "marks.fea",
+      "sha256": "63cc316887803d4807286f5d344360d5e45ceab1158f97bc495181b7d9e41a48",
+      "size": 18685,
+      "role": "feature-source"
+    },
+    {
+      "name": "parameters.json",
+      "upstreamPath": "parameters.json",
+      "sha256": "6c743eb72301ba62dc45950088157c8015dc671927708dfbb603fe10c35fc34e",
+      "size": 127970,
+      "role": "parameters"
+    },
+    {
+      "name": "tajweed.fea",
+      "upstreamPath": "tajweed.fea",
+      "sha256": "2898d4ea2c958101b49d6953b04ef38ae8bbe1b8b4d5d02abea265961964b564",
+      "size": 5925,
+      "role": "feature-source"
+    },
+    {
+      "name": "tatweel.fea",
+      "upstreamPath": "tatweel.fea",
+      "sha256": "f9fff5fe8c680943b5d7c7689661a12c0057e2a17825b4025d002c919a68f7fb",
+      "size": 14402,
+      "role": "feature-source"
+    },
+    {
+      "name": "waqf.fea",
+      "upstreamPath": "waqf.fea",
+      "sha256": "0fe987b594b1ad2d1759d3ce0c4d6f770a8b63c7378cd2f11be86475569989b8",
+      "size": 12472,
+      "role": "feature-source"
+    }
+  ]
+}

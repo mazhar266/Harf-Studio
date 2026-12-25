@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "sourceId": "digitalkhatt-text",
+  "title": "Qur'an text by page and line for the Madinah layout, from the DigitalKhatt web application",
+  "repository": "https://github.com/DigitalKhatt/digitalkhatt.org",
+  "commit": "f22f364367ae1905ec72fd2554d2692a698c5271",
+  "license": {
+    "expression": "MIT",
+    "file": "LICENSE",
+    "rightsReview": "docs/legal/digitalkhatt-text.md"
+  },
+  "files": [
+    {
+      "name": "LICENSE",
+      "upstreamPath": "LICENSE",
+      "sha256": "180c9e64f308b7da01c2ef7506b355ff00c1b31f97dff8b07301d4d6603e5ea8",
+      "size": 1069,
+      "role": "license"
+    },
+    {
+      "name": "quran_text_madina.ts",
+      "upstreamPath": "ClientApp/src/app/services/quran_text_madina.ts",
+      "sha256": "555b4bbb9052e60165988a8c39784871c2235adbe0c83c69f450c85ad1633997",
+      "size": 1556725,
+      "role": "page-line-text"
+    }
+  ]
+}
