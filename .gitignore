@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.tsbuildinfo
+test-results/
+playwright-report/
+# Fetched third-party inputs; pinned by sources/*.source.json, never committed
+.sources/
+# Generated reports containing corpus text or bulk data
+build/

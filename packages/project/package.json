@@ -1,0 +1,17 @@
+{
+  "name": "@harf/project",
+  "private": true,
+  "version": "0.0.0",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@harf/domain": "workspace:*",
+    "fflate": "^0.8.4"
+  }
+}
