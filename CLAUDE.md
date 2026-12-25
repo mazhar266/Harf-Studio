@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 There is no code yet: the repository holds only `docs/plan.md` (the technical implementation plan) and the GPLv3 `LICENSE`. There are no build, lint or test commands. When the first toolchain lands, add its real commands here, including how to run a single test.
 
-`docs/plan.md` is the source of truth for scope, architecture and milestones; read the relevant section before implementing. Everything in it is proposed, including the `mfs-font` CLI (§8). The plan calls the product "Mushaf Font Studio" and its monorepo root `mushaf-font-studio/`; that is this repository, Harf Studio.
+`docs/plan.md` is the source of truth for scope, architecture and milestones; read the relevant section before implementing. Everything in it is proposed, including the `mfs-font` CLI (§8). The project is named **Harf Studio**; "Mushaf Font Studio" was an earlier working title, so do not use it.
 
 ## What is being built
 

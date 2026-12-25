@@ -7,7 +7,7 @@
 
 </aside>
 
-Research specification: Mushaf Font Studio. Related research: Handwritten Mushaf.
+Research specification: Mushaf Font Studio (the earlier working title of Harf Studio). Related research: Handwritten Mushaf.
 
 This is the engineering plan for that research, not a replacement for it. The first deliverable is Mazhar’s own handwritten-style Madinah Mushaf. Liquid Mushaf is a separate project; integration is optional.
 
@@ -52,7 +52,7 @@ Preserve a distinct separation between: (1) immutable corpus, (2) page/line assi
 ## Component architecture
 
 ```
-                        MUSHAF FONT STUDIO
+                           HARF STUDIO    
      ┌────────────────────────────────────────────────┐
      │ React + TypeScript artist workspace / preview   │
      │ Canvas input • vector editing • glyph queue     │
@@ -107,7 +107,7 @@ Neither WebGL nor WebGPU is needed for the initial 2D editor. Native graphics ac
 Recommended monorepo for the initial project. Keep the boundaries clear so agents can implement separate components in parallel without frequent merge conflicts.
 
 ```
-mushaf-font-studio/
+harf-studio/
   apps/
     studio-web/             # React artist workspace
     studio-desktop/         # Tauri shell, local commands and packaging
