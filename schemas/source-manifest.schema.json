@@ -4,15 +4,7 @@
   "description": "One read-only upstream input, pinned by commit and per-file SHA-256. Validated by engines/font-compiler/src/mfs_font/sources.py.",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "schemaVersion",
-    "sourceId",
-    "title",
-    "repository",
-    "commit",
-    "license",
-    "files"
-  ],
+  "required": ["schemaVersion", "sourceId", "title", "repository", "commit", "license", "files"],
   "properties": {
     "schemaVersion": {
       "const": 1

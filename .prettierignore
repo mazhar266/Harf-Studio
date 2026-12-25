@@ -1,0 +1,20 @@
+# Maintained by hand or exported from elsewhere
+docs/plan.md
+CLAUDE.md
+
+# Lockfiles
+pnpm-lock.yaml
+**/uv.lock
+
+# Fetched inputs and generated output
+.sources/
+**/dist/
+**/build/
+**/.venv/
+**/.pytest_cache/
+**/.ruff_cache/
+playwright-report/
+test-results/
+
+# Written by the mfs-font CLI, which owns their formatting
+sources/

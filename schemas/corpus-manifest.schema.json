@@ -36,10 +36,7 @@
     "hashes": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "corpus",
-        "wordIndex"
-      ],
+      "required": ["corpus", "wordIndex"],
       "properties": {
         "corpus": {
           "$ref": "#/$defs/sha256",
@@ -112,11 +109,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "category",
-          "codepoint",
-          "count"
-        ],
+        "required": ["category", "codepoint", "count"],
         "properties": {
           "category": {
             "type": "string"
@@ -142,11 +135,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "codepoint",
-          "name",
-          "count"
-        ],
+        "required": ["codepoint", "name", "count"],
         "properties": {
           "codepoint": {
             "$ref": "#/$defs/codepoint"
@@ -166,14 +155,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "surah",
-          "page",
-          "line",
-          "basmalaLine",
-          "ayahs",
-          "words"
-        ],
+        "required": ["surah", "page", "line", "basmalaLine", "ayahs", "words"],
         "properties": {
           "surah": {
             "type": "integer",
@@ -252,17 +234,11 @@
             "minimum": 0
           },
           "firstWord": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "pattern": "^[1-9][0-9]*:[1-9][0-9]*:[1-9][0-9]*$"
           },
           "lastWord": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "pattern": "^[1-9][0-9]*:[1-9][0-9]*:[1-9][0-9]*$"
           },
           "sha256": {
