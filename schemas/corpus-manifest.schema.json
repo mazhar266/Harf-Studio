@@ -1,0 +1,290 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Corpus manifest",
+  "description": "Structure, counts and hashes of a pinned page/line text. It must never contain the text itself, and it is not evidence that the text is correct.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "sourceId",
+    "sourceFile",
+    "reviewStatus",
+    "hashes",
+    "counts",
+    "problems",
+    "signs",
+    "codepoints",
+    "surahs",
+    "pages"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "sourceId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "sourceFile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewStatus": {
+      "const": "unverified",
+      "description": "The tool never writes any other status. Human approval is recorded separately, against these hashes."
+    },
+    "hashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "corpus",
+        "wordIndex"
+      ],
+      "properties": {
+        "corpus": {
+          "$ref": "#/$defs/sha256",
+          "description": "SHA-256 of UTF-8 text: every line followed by LF, every page then followed by FF."
+        },
+        "wordIndex": {
+          "$ref": "#/$defs/sha256",
+          "description": "SHA-256 of one 'surah:ayah:ordinal page line' row per word, each followed by LF."
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pages",
+        "lines",
+        "surahHeaders",
+        "basmalaLines",
+        "ayahLines",
+        "ayahs",
+        "words",
+        "codepoints"
+      ],
+      "properties": {
+        "pages": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lines": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "surahHeaders": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "basmalaLines": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ayahLines": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ayahs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "words": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "codepoints": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "problems": {
+      "type": "array",
+      "description": "Structural expectations that failed. Empty for an acceptable source.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "signs": {
+      "type": "array",
+      "description": "Sign inventory. Rare signs also list the words that carry them.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "codepoint",
+          "count"
+        ],
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "codepoint": {
+            "$ref": "#/$defs/codepoint"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/wordId"
+            }
+          }
+        }
+      }
+    },
+    "codepoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "codepoint",
+          "name",
+          "count"
+        ],
+        "properties": {
+          "codepoint": {
+            "$ref": "#/$defs/codepoint"
+          },
+          "name": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "surahs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "surah",
+          "page",
+          "line",
+          "basmalaLine",
+          "ayahs",
+          "words"
+        ],
+        "properties": {
+          "surah": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "basmalaLine": {
+            "type": "boolean"
+          },
+          "ayahs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "words": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "page",
+          "lines",
+          "headerLines",
+          "basmalaLines",
+          "wordsPerLine",
+          "ayahMarkers",
+          "firstWord",
+          "lastWord",
+          "sha256"
+        ],
+        "properties": {
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "lines": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "headerLines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "basmalaLines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "wordsPerLine": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "ayahMarkers": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "firstWord": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[1-9][0-9]*:[1-9][0-9]*:[1-9][0-9]*$"
+          },
+          "lastWord": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[1-9][0-9]*:[1-9][0-9]*:[1-9][0-9]*$"
+          },
+          "sha256": {
+            "$ref": "#/$defs/sha256",
+            "description": "SHA-256 of the page's lines, each followed by LF."
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "codepoint": {
+      "type": "string",
+      "pattern": "^U\\+[0-9A-F]{4,6}$"
+    },
+    "wordId": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*:[1-9][0-9]*:[1-9][0-9]*$"
+    }
+  }
+}
