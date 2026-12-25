@@ -97,9 +97,34 @@ These are recorded, not corrected. Most may be correct features of the edition; 
 
 The manifest has the complete codepoint and sign inventories, including signs with a zero count, and lists rare signs by word ID.
 
+## Comparison with the Tanzil text
+
+A one-off comparison on 2026-12-25 with the Tanzil Quran Text (Uthmani, version 1.1, [tanzil.net](https://tanzil.net), CC BY 3.0 with a no-changes condition; downloaded file SHA-256 `7f30c647331a61100ebf24a80507dc0fcdd9f2df97f1312b5b2dfcb982a7f326`). The Tanzil text is not a pinned source and is not in this repository. **This is a machine comparison, not a verification**, and it has not been established that the two texts have separate origins.
+
+Method: in memory only, hamza carriers were decomposed and mark order made canonical. CGJ, tatweel and Quranic annotation signs were left out of the word comparison, U+06E1 was treated as U+0652, and each open tanwin was treated as its ordinary form. The basmala that Tanzil puts at the start of the first ayah was removed.
+
+- All 6,236 ayahs exist in both, so the ayah count of every surah agrees. The word count agrees in every ayah.
+- 73,407 of 77,433 words have the same letters and vowels. All the others are explained by two encoding conventions:
+  - **Dotless final yeh**, 3,690 words: U+064A here, U+0649 in Tanzil. It is the last letter in 3,471 and comes before a standalone hamza in 219.
+  - **Tanwin with small meem**, 339 words: a single vowel plus small meem here, tanwin plus small meem in Tanzil.
+- Because open and ordinary tanwin were treated as equal, the choice between them was **not** checked.
+- Totals agree for rub al-hizb (199), sajdah (15) and most small letters and zero signs. Tanzil therefore also has 199 rub al-hizb signs (anomaly 2). Three words use different signs: 11:41:6 (U+065C here, U+06EA there), 12:11:6 (U+06EC, U+06EB) and 17:7:12 (U+08F3, U+06E5).
+- **Waqf signs differ**, and need a reviewer with the chosen printing:
+
+  | Sign   | Here  | Tanzil |
+  | ------ | ----- | ------ |
+  | U+06D6 | 1,651 | 1,682  |
+  | U+06D7 | 511   | 603    |
+  | U+06D8 | 21    | 22     |
+  | U+06D9 | 0     | 68     |
+  | U+06DA | 2,083 | 1,972  |
+  | U+06DB | 6     | 12     |
+
+QUL lists a "Digital Khatt (KFGQPC V2 1421H print)" layout and a separate 1441H one. They are candidates for the page and line comparison; neither has been downloaded or compared.
+
 ## Outstanding: independent comparison
 
-`qul.tarteel.ai` and `tanzil.net` are blocked by this environment's network policy (HTTP 403 from the proxy), so no independent source was obtained. The M0 source-integrity gate therefore remains open. It needs:
+The comparison with Tanzil above covers verses, words, letters and vowels. It does not cover the page and line layout, and it does not settle the waqf signs. The M0 source-integrity gate therefore remains open. It needs:
 
 1. **An edition decision**: the exact King Fahd Complex printing to follow, confirmed by a person holding an authorized copy.
 2. **An independently produced Hafs text** for that edition, pinned with its version, SHA-256 and terms. Confirm that it does not share this file's origin.
