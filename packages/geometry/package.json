@@ -11,7 +11,9 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "@harf/domain": "workspace:*",
+    "@harf/domain": "workspace:*"
+  },
+  "devDependencies": {
     "polygon-clipping": "^0.15.7"
   }
 }

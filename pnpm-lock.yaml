@@ -95,6 +95,7 @@ importers:
       '@harf/domain':
         specifier: workspace:*
         version: link:../domain
+    devDependencies:
       polygon-clipping:
         specifier: ^0.15.7
         version: 0.15.7
