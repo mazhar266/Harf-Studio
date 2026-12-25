@@ -428,7 +428,7 @@ No fixed dates or staffing assumptions. Each milestone has a verification gate; 
 - [ ]  Package Tauri desktop shell, compiler dependencies and signed installers where applicable.
 - [ ]  Add onboarding, keyboard shortcuts, error messages, sample permission-cleared non-Qur’anic project, import/export guide and contributor docs.
 - [ ]  Validate offline operation, backup/recovery, dependency security and cross-platform behavior.
-- [ ]  Select software licensing and publish only authorized assets.
+- [ ]  Release the software under GPLv3 (see `LICENSE`) and publish only authorized assets.
 - [ ]  Clearly separate the studio release from any unverified Mushaf or font release.
 
 **Done when:** independent testers can create, edit, compile, preview and reopen an example project without maintainer assistance.
@@ -476,6 +476,10 @@ First integration sequence: A defines source mapping -> B/C/E produce original e
 | False confidence from automated QA | Human review and physical proof remain mandatory; version-linked sign-off |
 | Existing reference exact spacing not achievable | Prioritize correct content and legibility; use reviewed metrics/justification without changing line assignment or text |
 
+## Decisions made
+
+- Software license: GPLv3 (see `LICENSE`). Licensing of fonts, corpus, layout and artwork is separate and still to be confirmed.
+
 ## Decisions to make during M0
 
 - Exact DigitalKhatt variant, commit, generation pipeline and static font strategy.
@@ -483,7 +487,7 @@ First integration sequence: A defines source mapping -> B/C/E produce original e
 - Whether QCF export is needed at all; do not make it the core compiler contract now.
 - Final geometry library (Paper.js or alternatives after a pen/offset spike), runtime split and packaging tooling.
 - Target print dimensions and visual acceptance examples.
-- Final software license, target deployment platforms, reviewers and public distribution permissions.
+- Target deployment platforms, reviewers and public distribution permissions.
 
 # 14. Immediate coding checklist
 
