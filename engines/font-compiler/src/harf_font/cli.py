@@ -12,10 +12,10 @@ SUBCOMMAND_MODULES = ("sources", "corpus", "audit", "shape")
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="mfs-font")
+    parser = argparse.ArgumentParser(prog="harf-font")
     subparsers = parser.add_subparsers(dest="command", required=True)
     for name in SUBCOMMAND_MODULES:
-        importlib.import_module(f"mfs_font.{name}").register(subparsers)
+        importlib.import_module(f"harf_font.{name}").register(subparsers)
     args = parser.parse_args(argv)
     return args.run(args)
 

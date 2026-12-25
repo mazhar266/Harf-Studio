@@ -4,7 +4,7 @@ import { exportArchive, exportDrawnGlyphs, exportStrokes, readGlyphs } from "./s
 
 async function importFile(page: Page, buffer: Buffer): Promise<void> {
   await page.getByTestId("import-project").setInputFiles({
-    name: "test.mushafstudio",
+    name: "test.harfstudio",
     mimeType: "application/zip",
     buffer,
   });

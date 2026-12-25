@@ -59,7 +59,7 @@ async function tampered(edit: (files: Files) => void, rehash = false): Promise<U
       records.push({ path, size: data.length, sha256: Buffer.from(digest).toString("hex") });
     }
     files["checksums.json"] = strToU8(
-      JSON.stringify({ format: "mushafstudio", formatVersion: 1, files: records }),
+      JSON.stringify({ format: "harfstudio", formatVersion: 1, files: records }),
     );
   }
   return zipSync(files as Zippable);

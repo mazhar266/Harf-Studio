@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Pinned third-party source",
-  "description": "One read-only upstream input, pinned by commit and per-file SHA-256. Validated by engines/font-compiler/src/mfs_font/sources.py.",
+  "description": "One read-only upstream input, pinned by commit and per-file SHA-256. Validated by engines/font-compiler/src/harf_font/sources.py.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "sourceId", "title", "repository", "commit", "license", "files"],

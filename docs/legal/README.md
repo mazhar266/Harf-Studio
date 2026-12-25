@@ -9,7 +9,7 @@
 | KFGQPC Mushaf and QCF fonts                             | None reviewed                        | Visual comparison only. See below.                                                                                                                                          |
 | [npm and Python packages](dependencies.md)              | Permissive, plus MPL-2.0 build tools | No conflict with GPLv3 found. Notices must ship with releases.                                                                                                              |
 
-Source manifests (`sources/*.source.json`) pin each file by commit and SHA-256. Their `license.expression` repeats the upstream statement and is not a finding that it is correct. No font binary or corpus text is committed; `mfs-font sources fetch` obtains them.
+Source manifests (`sources/*.source.json`) pin each file by commit and SHA-256. Their `license.expression` repeats the upstream statement and is not a finding that it is correct. No font binary or corpus text is committed; `harf-font sources fetch` obtains them.
 
 ## What Harf Studio's own licences cover
 

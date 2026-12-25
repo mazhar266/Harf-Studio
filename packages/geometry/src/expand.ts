@@ -89,7 +89,7 @@ function describe({ tightSpots, bevelledMiters, gaps }: StrokeLoops): Diagnostic
     out.push({
       code: "TIGHT_CURVATURE",
       severity: "info",
-      message: `The centerline curves tighter than half the nib at ${tightSpots} place(s); the inner edge has a corner there.`,
+      message: `This stroke bends more sharply than the nib is wide in ${tightSpots} place(s), so the inside of the bend has a corner. If it looks right to you, leave it.`,
     });
   }
   if (bevelledMiters > 0) {

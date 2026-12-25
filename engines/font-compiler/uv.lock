@@ -84,7 +84,7 @@ wheels = [
 ]
 
 [[package]]
-name = "mfs-font"
+name = "harf-font"
 version = "0.0.0"
 source = { editable = "." }
 dependencies = [

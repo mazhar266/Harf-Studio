@@ -20,7 +20,7 @@ Pure functions, font units, Y up, deterministic:
 ## Project (`@harf/project`)
 
 - `createProject(input: { name: string; sourceId?: string; unitsPerEm?: number }): Project`
-- `packProject(project: Project): Promise<Uint8Array>` and `unpackProject(bytes: Uint8Array): Promise<Project>` (`.mushafstudio` ZIP; `unpackProject` throws `ProjectError` with a `code`)
+- `packProject(project: Project): Promise<Uint8Array>` and `unpackProject(bytes: Uint8Array): Promise<Project>` (`.harfstudio` ZIP; `unpackProject` throws `ProjectError` with a `code`)
 - `interface ProjectStore { list(): Promise<ProjectManifest[]>; load(id: string): Promise<Project | undefined>; save(p: Project): Promise<void>; remove(id: string): Promise<void> }` with `createIndexedDbStore()` and `createMemoryStore()`
 
 Validation lives in `@harf/domain`: `parseProjectManifest(u: unknown)`, `parseGlyphRecord(u: unknown)`, throwing on invalid or newer-schema input.
@@ -29,7 +29,7 @@ Validation lives in `@harf/domain`: `parseProjectManifest(u: unknown)`, `parseGl
 
 `canvas`, `tool-pen`, `tool-select`, `tool-pan`, `tool-erase`, `undo`, `redo`, `zoom-in`, `zoom-out`, `zoom-fit`, `nib-width`, `glyph-list`, `glyph-item` (with `data-glyph-key`), `save-state` (with `data-state="saved|saving|dirty|error"`), `export-project`, `import-project` (file input), `stroke-count`, `pen-diagnostics`.
 
-## Python (`mfs_font`)
+## Python (`harf_font`)
 
 - `sources`: `load_manifest(source_id) -> SourceManifest`, `source_path(source_id, filename) -> Path` (raises if the file is missing or its SHA-256 differs). CLI: `sources fetch`, `sources verify`.
 - `corpus`: `@dataclass(frozen=True) Line(page: int, line: int, kind: str, text: str)`, with `kind` in `surah_header | basmala | ayah`; `load_lines() -> list[Line]`, 1-based pages and lines, exact codepoints. CLI: `corpus audit`.

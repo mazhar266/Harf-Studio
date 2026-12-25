@@ -13,7 +13,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTFont
 
-from mfs_font import inventory, sources
+from harf_font import inventory, sources
 
 SOURCE_ID = "digitalkhatt-madina"
 FONT_FILE = "madina.otf"

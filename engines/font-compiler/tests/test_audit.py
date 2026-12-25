@@ -5,8 +5,8 @@ import pytest
 from fontTools.ttLib.sfnt import SFNTWriter
 from test_inventory_font import font_bytes, load
 
-from mfs_font import audit, sources
-from mfs_font.audit import AuditError, check_glyph_names, load_font
+from harf_font import audit, sources
+from harf_font.audit import AuditError, check_glyph_names, load_font
 
 
 def test_audit_inventories_the_font(tmp_path):

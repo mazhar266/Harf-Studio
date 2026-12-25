@@ -10,18 +10,18 @@ For qualified human reviewers of the text and of rendered proof pages. Software 
 
 Complete one record per reviewer and scope.
 
-| Field | Value |
-| --- | --- |
-| Reviewer and qualification | |
-| Reference edition: publisher, printing, year | |
-| Scope: pages or word IDs | |
-| Corpus SHA-256 (from the corpus manifest) | |
-| Page SHA-256 values (from the corpus manifest) | |
-| Font build SHA-256 | |
-| Proof file SHA-256 | |
-| Viewed as: print size, or screen and zoom | |
-| Date | |
-| Result: pass, or fail with findings | |
+| Field                                          | Value |
+| ---------------------------------------------- | ----- |
+| Reviewer and qualification                     |       |
+| Reference edition: publisher, printing, year   |       |
+| Scope: pages or word IDs                       |       |
+| Corpus SHA-256 (from the corpus manifest)      |       |
+| Page SHA-256 values (from the corpus manifest) |       |
+| Font build SHA-256                             |       |
+| Proof file SHA-256                             |       |
+| Viewed as: print size, or screen and zoom      |       |
+| Date                                           |       |
+| Result: pass, or fail with findings            |       |
 
 ## A. Edition, once for the whole corpus
 

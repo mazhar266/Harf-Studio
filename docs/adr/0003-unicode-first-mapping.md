@@ -34,7 +34,7 @@ A future QCF adapter gets its own source ID and keys that include the font editi
 
 ## Consequences
 
-- An unmapped character or a `.notdef` makes `mfs-font shape` exit with an error, so gaps are visible.
+- An unmapped character or a `.notdef` makes `harf-font shape` exit with an error, so gaps are visible.
 - Keys for generated widths will not survive an upstream rebuild. Artwork should attach to program-level glyphs, with widths derived from them.
 - Drawings that are not glyphs need a key of their own. `<source>:<program name>` would fit, but the project format does not yet mark such records. This is open.
 - The font reproducing the text does not prove that the text or its rendering is correct. Human review remains required.

@@ -233,10 +233,10 @@ Pointer samples
 
 # 7. Data model and portable project format
 
-Use an editable working directory during development and a versioned .mushafstudio ZIP archive for sharing/export. SQLite may index records; it is not the sole copy of original art.
+Use an editable working directory during development and a versioned .harfstudio ZIP archive for sharing/export. SQLite may index records; it is not the sole copy of original art.
 
 ```
-project.mushafstudio
+project.harfstudio
   manifest.json
   source/
     source-manifest.json
@@ -269,10 +269,10 @@ Project migration must preserve mappings and original art; keep a pre-migration 
 Use a standalone CLI as the primary compiler interface, called by Tauri or an approved local development service. No app needs to understand Python internals.
 
 ```bash
-mfs-font audit --source source-manifest.json --out audit/
-mfs-font build --project project/ --out build/ --profile pilot
-mfs-font shape --font build/StudioPilot.ttf --fixture fixtures.json
-mfs-font verify --project project/ --build build/ --out reports/
+harf-font audit --source source-manifest.json --out audit/
+harf-font build --project project/ --out build/ --profile pilot
+harf-font shape --font build/StudioPilot.ttf --fixture fixtures.json
+harf-font verify --project project/ --build build/ --out reports/
 ```
 
 These command names are proposed interfaces, not existing tools.

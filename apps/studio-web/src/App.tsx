@@ -248,8 +248,8 @@ export function App({ studio }: { studio: Studio }) {
             type="file"
             className="visually-hidden"
             data-testid="import-project"
-            aria-label="Import a .mushafstudio project"
-            accept=".mushafstudio"
+            aria-label="Import a .harfstudio project"
+            accept=".harfstudio"
             tabIndex={-1}
             onChange={(ev) => void importFile(ev.currentTarget)}
           />

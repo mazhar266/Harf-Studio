@@ -72,7 +72,7 @@ def repo_root() -> Path:
     for parent in Path(__file__).resolve().parents:
         if (parent / "sources").is_dir() and (parent / "pnpm-workspace.yaml").is_file():
             return parent
-    raise SourceError("mfs-font must run from a Harf Studio checkout; no sources/ directory found")
+    raise SourceError("harf-font must run from a Harf Studio checkout; no sources/ directory found")
 
 
 def _matching(pattern: re.Pattern[str], value: Any, field: str) -> str:
@@ -171,7 +171,7 @@ def _verified_path(manifest: SourceManifest, entry: SourceFile, store: Path) -> 
     path = store / manifest.source_id / entry.name
     problem = _problem(path, entry)
     if problem:
-        raise SourceError(f"{path}: {problem}. Run `mfs-font sources fetch`.")
+        raise SourceError(f"{path}: {problem}. Run `harf-font sources fetch`.")
     return path
 
 

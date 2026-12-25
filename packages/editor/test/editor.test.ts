@@ -1,6 +1,6 @@
 import { expect, test, vi } from "vitest";
 import { nodesOf, toFont, toScreen } from "../src/index.ts";
-import { createEditor, drag, emptyGlyph, ORIGIN, pointer } from "./helpers.ts";
+import { createEditor, drag, emptyGlyph, ORIGIN, pointer, wait } from "./helpers.ts";
 
 const strokes = (e: ReturnType<typeof createEditor>) => e.getState().glyph.strokes;
 const LINE: [number, number][] = [
@@ -111,8 +111,20 @@ test("a pen takes over from a resting palm, and touch pans from then on", () => 
   expect(strokes(e)).toHaveLength(1);
   const { tx } = e.getState().view;
   drag(e, LINE, touch);
+  expect(e.getState().view.tx).toBe(tx); // a palm settling between strokes
+  wait(600);
+  drag(e, LINE, touch);
   expect(strokes(e)).toHaveLength(1);
   expect(e.getState().view.tx).toBeCloseTo(tx - 200);
+});
+
+test("a palm landing after the pen has only hovered leaves no ink", () => {
+  const e = createEditor();
+  e.pointerMove(pointer(600, 300, { buttons: 0 }), ORIGIN);
+  drag(e, LINE, { pointerId: 2, pointerType: "touch" });
+  wait(600);
+  drag(e, LINE, { pointerId: 2, pointerType: "touch" });
+  expect(strokes(e)).toHaveLength(0);
 });
 
 test("two fingers zoom without leaving a mark", () => {

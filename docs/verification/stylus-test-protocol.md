@@ -268,4 +268,4 @@ Camera frame rate: ______ Method (A or B): ______
 
 ## 6. Reporting a problem
 
-Include the run details, the step number, the console values from step 1 and, if you can, the video. For a wrong line shape, attach the exported `.mushafstudio` file: it holds the raw pen samples, so the stroke can be examined without your tablet.
+Include the run details, the step number, the console values from step 1 and, if you can, the video. For a wrong line shape, attach the exported `.harfstudio` file: it holds the raw pen samples, so the stroke can be examined without your tablet.

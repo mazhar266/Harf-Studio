@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from mfs_font import corpus, sources
+from harf_font import corpus, sources
 
 REPO = Path(__file__).resolve().parents[3]
 H = corpus.HEADER_PREFIX

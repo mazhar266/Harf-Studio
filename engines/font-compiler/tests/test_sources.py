@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from mfs_font import sources
+from harf_font import sources
 
 CONTENT = b"synthetic font bytes"
 MANIFEST = {

@@ -14,22 +14,22 @@
 From `engines/font-compiler`:
 
 ```sh
-uv run mfs-font sources fetch
-uv run mfs-font audit --out ../../build/audit
+uv run harf-font sources fetch
+uv run harf-font audit --out ../../build/audit
 
 mkdir -p ../../build/metapost
 curl -fsS -o ../../build/metapost/glyphs.mp \
   https://raw.githubusercontent.com/DigitalKhatt/madinafont/ae11b5bf34e527730ed05eea84d8046f2c893801/glyphs.mp
-uv run mfs-font shape --out ../../build/shape --metapost ../../build/metapost
+uv run harf-font shape --out ../../build/shape --metapost ../../build/metapost
 ```
 
 `shape` exits with an error if any glyph is missing. Add `--probes` to try each optional feature (about four minutes), or `--trace` to write every glyph position. Without `--metapost`, drawings are left as `needs-review` instead of being guessed.
 
-| Input or result | SHA-256 |
-| --- | --- |
-| `madina.otf` | `93821debb4e8074bc8479dd59d1117b26f538e6e1f49e6168f0b982900a7a8bf` |
+| Input or result                                       | SHA-256                                                            |
+| ----------------------------------------------------- | ------------------------------------------------------------------ |
+| `madina.otf`                                          | `93821debb4e8074bc8479dd59d1117b26f538e6e1f49e6168f0b982900a7a8bf` |
 | `glyphs.mp` at `ae11b5b` (not in the source manifest) | `63fb1eeeae813b20a637386b335c0972b775d644cac8009ea92ac7919d5b1713` |
-| Reference glyph run | `824e633367e446d8e0638b54eaf78334142828bb96fc97b3966dca0312c75d6f` |
+| Reference glyph run                                   | `824e633367e446d8e0638b54eaf78334142828bb96fc97b3966dca0312c75d6f` |
 
 The glyph run hash covers every glyph name, cluster, advance and offset. It was the same in every repeated run here, with HarfBuzz 15.0.0 and uharfbuzz 0.57.0. Another HarfBuzz version may give a different hash. Two complete runs also wrote identical files.
 
@@ -37,17 +37,17 @@ Each corpus line is one buffer: script `Arab`, language `ar`, right to left, clu
 
 ## The font
 
-| Property | Value |
-| --- | --- |
-| Format | CFF2, 1,000 units per em, version 0.1 |
-| Axis | `SCLX`, 50 to 200, default 100 |
-| Glyphs | 5,966, of which 5,926 have ink; 5,513 different outlines |
-| Glyph names | all stored, none duplicate or empty |
-| Character map | 90 codepoints |
-| GDEF classes | 5,600 base, 286 ligature, 59 mark; 26 mark filtering sets |
-| Script | `arab`, language `ARA` only |
-| GSUB | 158 lookups, 38,705 substitution rules |
-| GPOS | 780 lookups; 137,383 anchors in mark and cursive tables, 25,957 of them variable |
+| Property      | Value                                                                            |
+| ------------- | -------------------------------------------------------------------------------- |
+| Format        | CFF2, 1,000 units per em, version 0.1                                            |
+| Axis          | `SCLX`, 50 to 200, default 100                                                   |
+| Glyphs        | 5,966, of which 5,926 have ink; 5,513 different outlines                         |
+| Glyph names   | all stored, none duplicate or empty                                              |
+| Character map | 90 codepoints                                                                    |
+| GDEF classes  | 5,600 base, 286 ligature, 59 mark; 26 mark filtering sets                        |
+| Script        | `arab`, language `ARA` only                                                      |
+| GSUB          | 158 lookups, 38,705 substitution rules                                           |
+| GPOS          | 780 lookups; 137,383 anchors in mark and cursive tables, 25,957 of them variable |
 
 By name, the glyphs are 257 upstream programs, 5,401 generated widths of those programs, 286 numbered ayah signs and 22 others (`.notdef` and 21 precomposed letters that are split up again during shaping).
 
@@ -57,25 +57,25 @@ By name, the glyphs are 257 upstream programs, 5,401 generated widths of those p
 
 The run produced 850,327 glyphs. The substitution graph, ignoring context, predicts at most 1,276 reachable glyphs. All 631 reached glyphs are among them.
 
-| Class | Reached glyphs | Rule |
-| --- | --- | --- |
-| Generated | 441 | 286 ayah signs combined from a frame and digits; 155 width instances of 32 programs |
-| Manual | 128 | upstream drew a separate shape |
-| Derived | 43 | upstream only reuses another drawing: moved, cut or resized |
-| Needs review | 16 | upstream reuses a drawing and adds ink |
-| Exceptional | 2 | ornaments: rub al-hizb and sajdah signs |
-| Reference only | 1 | the space |
+| Class          | Reached glyphs | Rule                                                                                |
+| -------------- | -------------- | ----------------------------------------------------------------------------------- |
+| Generated      | 441            | 286 ayah signs combined from a frame and digits; 155 width instances of 32 programs |
+| Manual         | 128            | upstream drew a separate shape                                                      |
+| Derived        | 43             | upstream only reuses another drawing: moved, cut or resized                         |
+| Needs review   | 16             | upstream reuses a drawing and adds ink                                              |
+| Exceptional    | 2              | ornaments: rub al-hizb and sajdah signs                                             |
+| Reference only | 1              | the space                                                                           |
 
 The rules are documented in `inventory.py`, and each glyph in `reached-glyphs.json` records the rule that decided it. They come from a text scan of the MetaPost files, not from judging the shapes.
 
 ### Drawing estimate
 
-| | Minimum | Maximum |
-| --- | --- | --- |
-| Whole corpus, default features | 151 | 167 |
-| Also with every optional feature, each tried alone | 167 | 189 |
-| Page 1 only | 67 | 71 |
-| Page 2 only | 70 | 75 |
+|                                                    | Minimum | Maximum |
+| -------------------------------------------------- | ------- | ------- |
+| Whole corpus, default features                     | 151     | 167     |
+| Also with every optional feature, each tried alone | 167     | 189     |
+| Page 1 only                                        | 67      | 71      |
+| Page 2 only                                        | 70      | 75      |
 
 The minimum counts drawings with their own ink. The maximum adds the 16 undecided ones. Both include drawings that are used only as parts: the ten digits, the ayah frame, `one_dot`, and four that are not glyphs in the font (`allah`, `behmediyehfina`, `lamalef.isol`, `lambeh`). The page figures came from a one-off script using the same functions; there is no command for them yet.
 
@@ -85,10 +85,10 @@ This counts **upstream's** drawings. An artist may merge similar forms or draw r
 
 ### Compared with the plan
 
-| Plan hypothesis | Measured |
-| --- | --- |
+| Plan hypothesis              | Measured                                                                                                          |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | 1,185 to 1,219 source glyphs | Not found. The nearest related counts are 263 upstream programs, 631 reached glyphs and 5,966 glyphs in the font. |
-| 150 to 230 manual shapes | Consistent, at the low end: 151 to 167, or up to 189 with optional features. |
+| 150 to 230 manual shapes     | Consistent, at the low end: 151 to 167, or up to 189 with optional features.                                      |
 
 A smaller "portable" build made during the rebuild test had 1,232 glyphs. That is close to the plan's first figure, but no link between them was established.
 

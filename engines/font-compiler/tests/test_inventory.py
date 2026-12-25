@@ -1,7 +1,7 @@
 import pytest
 
-from mfs_font.inventory import Classifier, Graph, Rule, glyph_key, instance_program
-from mfs_font.inventory_metapost import Program, metapost_files, parse_programs
+from harf_font.inventory import Classifier, Graph, Rule, glyph_key, instance_program
+from harf_font.inventory_metapost import Program, metapost_files, parse_programs
 
 PROGRAMS = {"beh", "beh.init", "dot"}
 

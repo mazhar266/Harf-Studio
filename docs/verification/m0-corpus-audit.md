@@ -4,39 +4,39 @@
 
 ## Input
 
-| | |
-| --- | --- |
-| Upstream | `github.com/DigitalKhatt/digitalkhatt.org`, commit `f22f364367ae1905ec72fd2554d2692a698c5271` |
-| File | `quran_text_madina.ts`, pinned in `sources/digitalkhatt-text.source.json` |
-| Corpus SHA-256 | `e7d0672e8cc32ec51d0938b4a17bcc7d7c09aea19a3ab0a3f81cbbe133d7a342` |
-| Word index SHA-256 | `a688776e60640b4e78e6f2c5c6771233da971bf095d382dc28ad3606e7e28d5c` |
-| Committed record | `sources/digitalkhatt-text.corpus-manifest.json` (no text) |
+|                    |                                                                                               |
+| ------------------ | --------------------------------------------------------------------------------------------- |
+| Upstream           | `github.com/DigitalKhatt/digitalkhatt.org`, commit `f22f364367ae1905ec72fd2554d2692a698c5271` |
+| File               | `quran_text_madina.ts`, pinned in `sources/digitalkhatt-text.source.json`                     |
+| Corpus SHA-256     | `e7d0672e8cc32ec51d0938b4a17bcc7d7c09aea19a3ab0a3f81cbbe133d7a342`                            |
+| Word index SHA-256 | `a688776e60640b4e78e6f2c5c6771233da971bf095d382dc28ad3606e7e28d5c`                            |
+| Committed record   | `sources/digitalkhatt-text.corpus-manifest.json` (no text)                                    |
 
 Reproduce from `engines/font-compiler`:
 
 ```sh
-uv run mfs-font sources fetch
-uv run mfs-font corpus check                            # recompute and compare with the manifest
-uv run mfs-font corpus audit --out ../../build/corpus   # also writes the word index, with text
+uv run harf-font sources fetch
+uv run harf-font corpus check                            # recompute and compare with the manifest
+uv run harf-font corpus audit --out ../../build/corpus   # also writes the word index, with text
 ```
 
 Both `corpus` commands exit non-zero on a structural problem; `check` also does so on any difference from the manifest. The schema `schemas/corpus-manifest.schema.json` defines how each hash is computed.
 
 ## Results
 
-| Check | Result |
-| --- | --- |
-| Pages | 604 |
-| Lines | 9,046: 15 on every page except pages 1 and 2, which have 8 |
-| Surah headers | 114, each with a different name |
-| Basmala lines | 112; surah 1 numbers its basmala as ayah 1, surah 9 has none |
-| Ayah numbers | contiguous from 1 in all 114 surahs |
-| Ayahs | 6,236, equal to the Kufan total |
-| Words | 77,433 tokens, 2 to 15 per ayah line |
-| Codepoints | 773,768, using 81 distinct characters |
-| Rub al-hizb signs (U+06DE) | 199, all at the start of an ayah |
-| Sajdah signs (U+06E9) | 15, all on the last word of an ayah |
-| Structural problems | none |
+| Check                      | Result                                                       |
+| -------------------------- | ------------------------------------------------------------ |
+| Pages                      | 604                                                          |
+| Lines                      | 9,046: 15 on every page except pages 1 and 2, which have 8   |
+| Surah headers              | 114, each with a different name                              |
+| Basmala lines              | 112; surah 1 numbers its basmala as ayah 1, surah 9 has none |
+| Ayah numbers               | contiguous from 1 in all 114 surahs                          |
+| Ayahs                      | 6,236, equal to the Kufan total                              |
+| Words                      | 77,433 tokens, 2 to 15 per ayah line                         |
+| Codepoints                 | 773,768, using 81 distinct characters                        |
+| Rub al-hizb signs (U+06DE) | 199, all at the start of an ayah                             |
+| Sajdah signs (U+06E9)      | 15, all on the last word of an ayah                          |
+| Structural problems        | none                                                         |
 
 The word total is specific to this tokenization: a word is a space-separated token of an ayah line, excluding ayah markers. Waqf, rub al-hizb and sajdah signs stay attached to their token. Word IDs are `surah:ayah:ordinal`. Other sources may count words differently.
 
@@ -72,13 +72,13 @@ These are recorded, not corrected. Most may be correct features of the edition; 
 3. **U+06D9 never occurs.** Confirm that the chosen edition omits this waqf sign.
 4. **Signs that occur only once or twice**, each worth checking individually:
 
-   | Sign | Word IDs |
-   | --- | --- |
-   | U+065C vowel sign dot below | 11:41:6 |
+   | Sign                                    | Word IDs         |
+   | --------------------------------------- | ---------------- |
+   | U+065C vowel sign dot below             | 11:41:6          |
    | U+06EC rounded high stop, filled centre | 12:11:6, 41:44:9 |
-   | U+06E3 small low seen | 52:37:7 |
-   | U+06E8 small high noon | 21:88:7 |
-   | U+08F3 small high waw | 17:7:12 |
+   | U+06E3 small low seen                   | 52:37:7          |
+   | U+06E8 small high noon                  | 21:88:7          |
+   | U+08F3 small high waw                   | 17:7:12          |
 
 5. **U+06DC small high seen** occurs 7 times: 2:245:14, 7:69:22, 18:1:11, 36:52:6, 69:28:4, 75:27:2 and 83:14:2. One codepoint appears both on letters and in what look like pause positions, so font and proofs must not assume one meaning.
 6. **U+06DB three dots** occurs as three pairs, in 2:2, 5:26 and 5:41.

@@ -10,7 +10,7 @@ Artwork must survive saving, sharing and software upgrades without losing raw pe
 
 ## Decision
 
-A `.mushafstudio` file is a ZIP archive containing exactly these entries:
+A `.harfstudio` file is a ZIP archive containing exactly these entries:
 
 | Entry                | Content                                                              |
 | -------------------- | -------------------------------------------------------------------- |

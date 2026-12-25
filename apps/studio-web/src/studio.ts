@@ -127,7 +127,7 @@ export class Studio {
     const { project } = this.#state;
     try {
       const data = new Uint8Array(await packProject(project));
-      const name = `${fileName(project.manifest.name)}.mushafstudio`;
+      const name = `${fileName(project.manifest.name)}.harfstudio`;
       return { name, type: "application/zip", data };
     } catch (error) {
       this.#fail("The project could not be exported", error);

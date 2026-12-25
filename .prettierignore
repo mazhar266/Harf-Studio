@@ -16,5 +16,5 @@ pnpm-lock.yaml
 playwright-report/
 test-results/
 
-# Written by the mfs-font CLI, which owns their formatting
+# Written by the harf-font CLI, which owns their formatting
 sources/

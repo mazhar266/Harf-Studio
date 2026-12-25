@@ -12,7 +12,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
 
-from mfs_font.inventory import build_graph
+from harf_font.inventory import build_graph
 
 ADVANCES = {
     ".notdef": 500,

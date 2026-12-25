@@ -28,6 +28,11 @@ export function createEditor(glyph = emptyGlyph()): Editor {
 }
 
 let clock = 1000;
+/** Let time pass between events. */
+export function wait(ms: number): void {
+  clock += ms;
+}
+
 export function pointer(x: number, y: number, extra: Partial<PointerInput> = {}): PointerInput {
   return {
     pointerId: 1,

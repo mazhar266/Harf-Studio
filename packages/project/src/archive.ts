@@ -12,12 +12,12 @@ import { MAX_GLYPHS, parseWith, validateProject } from "./project.ts";
 import { readZip, type ZipEntry, type ZipLimits } from "./zip.ts";
 
 /*
- * .mushafstudio layout, format version 1 (docs/adr/0004-project-format.md):
+ * .harfstudio layout, format version 1 (docs/adr/0004-project-format.md):
  *   checksums.json      format version, then size and SHA-256 of every other entry
  *   manifest.json       ProjectManifest
  *   glyphs/<name>.json  GlyphRecord, named by encodeGlyphKey
  */
-const FORMAT = "mushafstudio";
+const FORMAT = "harfstudio";
 const FORMAT_VERSION = 1;
 const CHECKSUMS = "checksums.json";
 const MANIFEST = "manifest.json";
@@ -149,7 +149,7 @@ function readJson(bytes: Uint8Array, entry: string): unknown {
 function parseChecksums(u: unknown): FileRecord[] {
   const bad = (message: string) =>
     new ProjectError("invalid_project", message, { entry: CHECKSUMS });
-  if (!isRecord(u) || u["format"] !== FORMAT) throw bad("not a .mushafstudio project");
+  if (!isRecord(u) || u["format"] !== FORMAT) throw bad("not a .harfstudio project");
   const version = u["formatVersion"];
   if (typeof version !== "number" || !Number.isSafeInteger(version) || version < 1) {
     throw bad("invalid formatVersion");

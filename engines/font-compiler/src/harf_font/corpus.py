@@ -14,7 +14,7 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
-from mfs_font import sources
+from harf_font import sources
 
 SOURCE_ID = "digitalkhatt-text"
 SOURCE_FILE = "quran_text_madina.ts"

@@ -18,8 +18,8 @@ from typing import Any
 
 import uharfbuzz as hb
 
-from mfs_font import audit, corpus, inventory, sources
-from mfs_font.inventory_metapost import metapost_files, parse_programs
+from harf_font import audit, corpus, inventory, sources
+from harf_font.inventory_metapost import metapost_files, parse_programs
 
 EXAMPLES = 3
 

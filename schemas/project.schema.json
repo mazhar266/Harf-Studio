@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "ProjectManifest",
-  "description": "manifest.json of a .mushafstudio project, schema version 1. Mirrors parseProjectManifest in @harf/domain, which additionally rejects dates that do not exist and text that is not well-formed Unicode.",
+  "description": "manifest.json of a .harfstudio project, schema version 1. Mirrors parseProjectManifest in @harf/domain, which additionally rejects dates that do not exist and text that is not well-formed Unicode.",
   "type": "object",
   "additionalProperties": false,
   "required": [

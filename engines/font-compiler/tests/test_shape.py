@@ -3,9 +3,9 @@ import json
 import pytest
 from test_inventory_font import font_bytes
 
-from mfs_font import audit, corpus, shape, sources
-from mfs_font.corpus import Line
-from mfs_font.shape import Shaper, cluster_sources, reference_run, run_corpus
+from harf_font import audit, corpus, shape, sources
+from harf_font.corpus import Line
+from harf_font.shape import Shaper, cluster_sources, reference_run, run_corpus
 
 BEH, ALEF, FATHA, MISSING = "\u0628", "\u0627", "\u064e", "\u062f"
 

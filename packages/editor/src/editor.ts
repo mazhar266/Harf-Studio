@@ -81,6 +81,9 @@ const PINCH_SLOP = 12;
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 const middle = (a: Point, b: Point): Point => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 
+/** Touch is ignored this long after the pen was last seen. */
+const PALM_GUARD_MS = 500;
+
 /**
  * The editor without any framework or DOM: tools, gestures, selection, view and
  * one undo history per glyph. `attachCanvas` connects it to a real canvas.
@@ -101,6 +104,8 @@ export class Editor {
   #size: Size = { width: 0, height: 0 };
   #viewTouched = false;
   #penSeen = false;
+  /** Time of the latest pen event, hovering included. */
+  #penAt = -Infinity;
   #readings: PenReadings | undefined;
   #eventTimes: number[] = [];
   readonly #newId: () => string;
@@ -349,7 +354,7 @@ export class Editor {
   /** Returns true when the editor took the pointer and it should be captured. */
   pointerDown(ev: PointerInput, origin: Point, temporaryPan = false): boolean {
     const at = local(ev, origin);
-    if (ev.pointerType === "pen") this.#penSeen = true;
+    this.#notePen(ev);
 
     const active = this.#gesture;
     if (active) {
@@ -359,6 +364,8 @@ export class Editor {
       else return this.#tryPinch(ev, at, active);
     }
     if (!ev.isPrimary) return false;
+    // A hand settling between strokes must not move the paper.
+    if (ev.pointerType === "touch" && ev.timeStamp - this.#penAt < PALM_GUARD_MS) return false;
 
     // The eraser end of a pen reports button 5.
     const eraser = ev.pointerType === "pen" && (ev.button === 5 || (ev.buttons & 32) !== 0);
@@ -389,7 +396,15 @@ export class Editor {
     return true;
   }
 
+  /** A hovering pen counts, so a palm that lands before the first stroke leaves no ink. */
+  #notePen(ev: PointerInput): void {
+    if (ev.pointerType !== "pen") return;
+    this.#penSeen = true;
+    this.#penAt = ev.timeStamp;
+  }
+
   pointerMove(ev: PointerInput, origin: Point): void {
+    this.#notePen(ev);
     this.#read(ev);
     const g = this.#gesture;
     if (!g) return;
@@ -409,6 +424,7 @@ export class Editor {
   }
 
   pointerUp(ev: PointerInput, origin: Point): void {
+    this.#notePen(ev);
     const g = this.#gesture;
     if (!g) return;
     if (g.kind === "pinch") {

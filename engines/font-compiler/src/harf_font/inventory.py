@@ -26,7 +26,7 @@ from collections import Counter
 from collections.abc import Collection, Iterable, Mapping
 from dataclasses import dataclass, field
 
-from mfs_font.inventory_metapost import Program
+from harf_font.inventory_metapost import Program
 
 CLASSES = ("manual", "generated", "derived", "reference-only", "exceptional", "needs-review")
 
