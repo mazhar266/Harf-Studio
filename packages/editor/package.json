@@ -4,7 +4,14 @@
   "version": "0.0.0",
   "license": "GPL-3.0-only",
   "type": "module",
-  "exports": { ".": "./src/index.ts" },
-  "scripts": { "typecheck": "tsc -p ." },
-  "dependencies": {"@harf/domain":"workspace:*","@harf/geometry":"workspace:*"}
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@harf/domain": "workspace:*",
+    "@harf/geometry": "workspace:*"
+  }
 }
